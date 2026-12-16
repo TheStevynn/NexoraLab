@@ -76,7 +76,7 @@ const team = [
   },
   {
     id: 5,
-    name: "Taylor Brooks",
+    name: "Tyler Blevins",
     title: "Director of Emerging Possibilities",
     description: "Responsible for identifying opportunities that may or may not exist.",
     image: "/images/eli.jpg",
@@ -110,15 +110,6 @@ const services = [
 
 const PORT = process.env.PORT || 3000;
 
-function escapeHTML(value) {
-  return String(value)
-    .replaceAll("&", "&amp;")
-    .replaceAll("<", "&lt;")
-    .replaceAll(">", "&gt;")
-    .replaceAll('"', "&quot;")
-    .replaceAll("'", "&#39;");
-}
-
 app.get("/api/team", (req, res) => {
   res.json(team);
 });
@@ -128,28 +119,10 @@ app.get("/api/services", (req, res) => {
 });
 
 app.get("/", (req, res) => {
-  res.send(`
-    <link rel="stylesheet" href="/css/styles.css">
-
-    <h1>Welcome to Nexora Solutions</h1>
-
-    <h2>Innovating Tomorrow. Today.</h2>
-
-    <p>
-      Nexora Solutions delivers forward-thinking technology solutions for
-      organizations preparing for whatever management has decided the future
-      looks like this week.
-    </p>
-
-    <h2>What We Do</h2>
-
-    <ul>
-      <li>Digital transformation</li>
-      <li>AI-powered innovation</li>
-      <li>Strategic optimization</li>
-      <li>Cross-functional synergy</li>
-    </ul>
-  `);
+  res.render("home", {
+    pageTitle: "Home",
+    activePage: "home"
+  });
 });
 
 app.get("/about", (req, res) => {
@@ -161,54 +134,48 @@ app.get("/about", (req, res) => {
 });
 
 app.get("/services", (req, res) => {
-  res.send(`
-    <h1>Our Services</h1>
-
-    <p>
-      Nexora helps organizations turn complexity into clarity through practical,
-      scalable technology strategy and delivery.
-    </p>
-
-    <section>
-      <h2>Core Offerings</h2>
-      <ul>
-        <li>Digital transformation planning</li>
-        <li>AI implementation strategy</li>
-        <li>Operational optimization</li>
-        <li>Enterprise enablement programs</li>
-      </ul>
-    </section>
-  `);
+  res.render("services", {
+    pageTitle: "Our Services"
+  });
 });
 
 app.get("/innovation", (req, res) => {
-  res.send(
-    "Nexora transforms emerging possibilities into scalable innovation ecosystems designed for tomorrow's opportunities."
-  );
+  res.render("simple-page", {
+    pageTitle: "Innovation",
+    pageMessage:
+      "Nexora transforms emerging possibilities into scalable innovation ecosystems designed for tomorrow's opportunities."
+  });
 });
 
 app.get("/careers", (req, res) => {
-  res.send(
-    "Join Nexora and become part of a future-focused culture where human potential and intelligent systems grow together."
-  );
+  res.render("simple-page", {
+    pageTitle: "Careers",
+    pageMessage:
+      "Join Nexora and become part of a future-focused culture where human potential and intelligent systems grow together."
+  });
 });
 
 app.get("/synergy", (req, res) => {
-  res.send(
-    "Synergy happens when aligned stakeholders leverage cross-functional momentum toward shared strategic outcomes."
-  );
+  res.render("simple-page", {
+    pageTitle: "Synergy",
+    pageMessage:
+      "Synergy happens when aligned stakeholders leverage cross-functional momentum toward shared strategic outcomes."
+  });
 });
 
 app.get("/leadership", (req, res) => {
-  res.send(
-    "Meet the leadership team at Nexora Solutions."
-  );
+  res.render("simple-page", {
+    pageTitle: "Leadership",
+    pageMessage: "Meet the leadership team at Nexora Solutions."
+  });
 });
 
 app.get("/employee-survival-guide", (req, res) => {
-  res.send(
-    "The best employee safety protocols are never the most obvious ones."
-  );
+  res.render("simple-page", {
+    pageTitle: "Employee Survival Guide",
+    pageMessage:
+      "The best employee safety protocols are never the most obvious ones."
+  });
 });
 
 app.get("/team", teamPageTracker, (req, res) => {
@@ -224,48 +191,10 @@ app.get("/team", teamPageTracker, (req, res) => {
 });
 
 app.get("/request", (req, res) => {
-  res.send(`
-    <!DOCTYPE html>
-    <html lang="en">
-      <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Contact Nexora</title>
-        <link rel="stylesheet" href="/css/styles.css">
-      </head>
-      <body>
-        <main>
-          <section>
-            <h1>Strategic Service Experience Optimization Request</h1>
-            <p>
-              Tell Nexora how we can help you achieve your strategic objectives.
-            </p>
-            <form action="/request" method="POST">
-              <p>
-                <label for="name">Your Name</label><br>
-                <input type="text" id="name" name="name" required>
-              </p>
-              <p>
-                <label for="category">Request Category</label><br>
-                <select id="category" name="category" required>
-                  <option value="">Select a category</option>
-                  <option value="General Question">General Question</option>
-                  <option value="Service Request">Service Request</option>
-                  <option value="Strategic Alignment">Strategic Alignment</option>
-                  <option value="Help Understanding Nexora">Help Understanding Nexora</option>
-                </select>
-              </p>
-              <p>
-                <label for="message">Your Message</label><br>
-                <textarea id="message" name="message" rows="5" required></textarea>
-              </p>
-              <button type="submit">Submit Request</button>
-            </form>
-          </section>
-        </main>
-      </body>
-    </html>
-  `);
+  res.render("request", {
+    pageTitle: "Contact Nexora",
+    activePage: "contact"
+  });
 });
 
 app.post("/request", (req, res) => {
@@ -279,19 +208,22 @@ app.post("/request", (req, res) => {
     !category.trim() ||
     !message.trim()
   ) {
-    return res.status(400).send("Please complete all required fields.");
+    return res.status(400).render("simple-page", {
+      pageTitle: "Incomplete Request",
+      pageMessage: "Please complete all required fields.",
+      activePage: "contact"
+    });
   }
 
   console.log("New Nexora request received.");
   console.log("Category:", category);
 
-  res.send(`
-    <h1>Request Received</h1>
-    <p>Thank you, ${escapeHTML(name)}!</p>
-    <p>Your ${escapeHTML(category)} request has been received.</p>
-    <p>A member of our strategic engagement team will review your request.</p>
-    <a href="/request">Submit another request</a>
-  `);
+  res.render("request-success", {
+    pageTitle: "Request Received",
+    name,
+    category,
+    activePage: "contact"
+  });
 });
 
 app.use((req, res) => {
