@@ -1,0 +1,24 @@
+<%- include("partials/header") %>
+
+<h1><%= pageTitle %></h1>
+<p><strong><%= departmentMessage %></strong></p>
+<p>Current leadership directory: <strong><%= employees.length %> employees</strong></p>
+
+<div class="team-grid">
+  <% employees.forEach((employee) => { %>
+    <section class="team-member">
+      <img src="<%= employee.image %>" alt="<%= employee.name %>">
+      <h2><%= employee.name %></h2>
+      <p class="title"><%= employee.title %></p>
+      <p><%= employee.description %></p>
+    </section>
+  <% }); %>
+</div>
+
+<section>
+  <h2>A Message from Management</h2>
+  <p><strong><%= managementName %></strong></p>
+  <p><em>"<%= managementMessage %>"</em></p>
+</section>
+
+<%- include("partials/footer") %>

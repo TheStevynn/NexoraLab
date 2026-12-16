@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= pageTitle %> | Nexora Solutions</title>
+    <link rel="stylesheet" href="/css/styles.css">
+  </head>
+  <body>
+    <header>
+      <h1>Nexora Solutions</h1>
+      <p>Innovating Tomorrow. Today.™</p>
+
+      <nav aria-label="Main navigation">
+        <a href="/">Home</a> |
+        <a href="/about"
+          class="<%= typeof activePage !== 'undefined' && activePage === 'about' ? 'active' : '' %>">About</a> |
+        <a href="/team"
+          class="<%= typeof activePage !== 'undefined' && activePage === 'team' ? 'active' : '' %>">Our Team</a> |
+        <a href="/request">Contact</a>
+      </nav>
+
+      <% if (typeof announcement !== "undefined") { %>
+        <p class="announcement"><%= announcement %></p>
+      <% } %>
+    </header>
+
+    <main>
