@@ -217,7 +217,7 @@ app.get("/team", teamPageTracker, (req, res) => {
     departmentMessage: "Innovation is our strategy. Alignment is our passion.",
     managementName: "Brent Chadwick",
     managementMessage:
-      "We are aligning around a future-facing strategy that remains flexible enough to evolve while still sounding impressive in every live demo.",
+      "We are proud to announce the official launch of Nexora Solutions' new digital home, aligning our people, purpose, and strategic vision in one forward-facing experience for clients and partners.",
     employees: team,
     activePage: "team"
   });
